@@ -1,17 +1,24 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="AbdulSamad" src="assets/header-light.svg" width="100%">
-</picture>
+<pre>
+ABDULSAMAD(1)                 General Commands                 ABDULSAMAD(1)
 
-I study AI and spend most of my time on deep learning and LLMs. I like taking a model past the notebook stage and turning it into something people can use.
+<b>NAME</b>
+       <b>abdulsamad</b> - AI student, deep learning and LLMs
 
-### Stack
+<b>DESCRIPTION</b>
+       Trains models and then makes them run somewhere other than a
+       notebook. Prefers small programs that do one thing and can be
+       read in one sitting.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img alt="Python, TypeScript, JavaScript, SQL, PyTorch, scikit-learn, NumPy, pandas, LangGraph, Ollama, Gemini API, Streamlit, Playwright, Jupyter, Git" src="assets/stack-light.svg" width="100%">
-</picture>
+<b>LANGUAGES</b>
+       Python, TypeScript, JavaScript, SQL
 
-### Elsewhere
+<b>TOOLS</b>
+       PyTorch, scikit-learn, NumPy, pandas
+       LangGraph, Ollama, Gemini API
+       Streamlit, Playwright, Jupyter, Git
 
-[samad.codes](https://samad.codes)
+<b>SEE ALSO</b>
+       <a href="https://samad.codes">samad.codes</a>
+
+                                2026-11-29                     ABDULSAMAD(1)
+</pre>
