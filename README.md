@@ -5,7 +5,7 @@
 
 ### About
 
-I'm a senior Artificial Intelligence student. Most of my work is in deep learning, LLMs and agents, and I like building things that work outside a notebook.
+Most of my work is in deep learning, LLMs and agents, and I like building things that work outside a notebook.
 
 ### Stack
 
