@@ -1,58 +1,74 @@
-W, H = 1200, 280
+import math, random
+
+W, H = 1200, 320
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
-svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
+# Node graph — hand-tuned positions for aesthetic sparse scatter
+random.seed(42)
+NODES = [
+    (760, 80), (860, 60), (950, 100), (1040, 70), (1130, 90),
+    (800, 150), (900, 170), (1000, 140), (1100, 160), (1160, 200),
+    (770, 230), (870, 250), (970, 220), (1070, 245), (1140, 270),
+    (840, 300), (1010, 290), (1110, 310),
+]
+# edges between nearby nodes
+EDGES = []
+for i, (x1, y1) in enumerate(NODES):
+    for j, (x2, y2) in enumerate(NODES):
+        if i < j and math.hypot(x2-x1, y2-y1) < 145:
+            EDGES.append((x1, y1, x2, y2))
+
+THEMES = {
+    "dark": dict(
+        bg1="#0d1117", bg2="#0d1f17",
+        fg="#e6edf3", muted="#7d8590", dim="#484f58",
+        green="#3fb950", green2="#2ea043",
+        edge="#1f3827", node_fill="#161b22", node_stroke="#2ea043",
+    ),
+    "light": dict(
+        bg1="#ffffff", bg2="#f0faf2",
+        fg="#1f2328", muted="#57606a", dim="#8c959f",
+        green="#1a7f37", green2="#2da44e",
+        edge="#c8e6c9", node_fill="#ffffff", node_stroke="#2da44e",
+    ),
+}
+
+
+def build(t):
+    edges_svg = "".join(
+        f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+        f'stroke="{t["edge"]}" stroke-width="1.2" opacity="0.9"/>'
+        for x1, y1, x2, y2 in EDGES
+    )
+    nodes_svg = "".join(
+        f'<circle cx="{x}" cy="{y}" r="4.5" fill="{t["node_fill"]}" '
+        f'stroke="{t["node_stroke"]}" stroke-width="1.5"/>'
+        for x, y in NODES
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="AbdulSamad — AI Student">
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#0d1117"/>
-    <stop offset="100%" stop-color="#161b22"/>
+    <stop offset="0%" stop-color="{t['bg1']}"/>
+    <stop offset="100%" stop-color="{t['bg2']}"/>
   </linearGradient>
-  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#2ea043"/>
-    <stop offset="100%" stop-color="#3fb950"/>
+  <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="{t['green']}"/>
+    <stop offset="100%" stop-color="{t['green2']}"/>
   </linearGradient>
 </defs>
-
-<!-- background -->
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
-
-<!-- accent bar -->
-<rect x="46" y="58" width="4" height="130" rx="2" fill="url(#accent)"/>
-
-<!-- name -->
-<text x="70" y="130" font-family="{SANS}" font-size="72" font-weight="800"
-      fill="#e6edf3" letter-spacing="-2">AbdulSamad</text>
-
-<!-- role + location -->
-<text x="72" y="170" font-family="{MONO}" font-size="18" fill="#7d8590">
-  AI Student · IAU · Khobar, Saudi Arabia
-</text>
-
-<!-- tagline -->
-<text x="72" y="210" font-family="{SANS}" font-size="20" fill="#3fb950" font-style="italic">
-  "models that survive contact with real data"
-</text>
-
-<!-- decorative grid dots top-right -->
-<g opacity="0.07">
-{''.join(
-  f'<circle cx="{900 + col*28}" cy="{40 + row*28}" r="2" fill="#e6edf3"/>'
-  for row in range(8) for col in range(11)
-)}
-</g>
+{edges_svg}
+{nodes_svg}
+<rect x="48" y="68" width="3" height="156" rx="1.5" fill="url(#bar)"/>
+<text x="72" y="150" font-family="{SANS}" font-size="82" font-weight="800"
+      fill="{t['fg']}" letter-spacing="-2.5">AbdulSamad</text>
+<text x="74" y="192" font-family="{MONO}" font-size="17" fill="{t['muted']}">AI Student · IAU · Khobar, Saudi Arabia</text>
+<text x="74" y="228" font-family="{SANS}" font-size="18" fill="{t['green']}" font-style="italic">I build AI systems that hold up on real data.</text>
 </svg>"""
 
-with open("assets/banner-dark.svg", "w") as f:
-    f.write(svg)
 
-# light variant
-svg_light = svg.replace('#0d1117', '#ffffff').replace('#161b22', '#f6f8fa') \
-               .replace('#e6edf3', '#1f2328').replace('#7d8590', '#57606a') \
-               .replace('#3fb950', '#1a7f37').replace('opacity="0.07"', 'opacity="0.06"') \
-               .replace('stop-color="#2ea043"', 'stop-color="#1a7f37"')
-
-with open("assets/banner-light.svg", "w") as f:
-    f.write(svg_light)
-
+for name, palette in THEMES.items():
+    with open(f"assets/banner-{name}.svg", "w") as f:
+        f.write(build(palette))
 print("done")

@@ -5,40 +5,31 @@
 
 <div align="center">
 
-[![site](https://img.shields.io/badge/samad.codes-161b22?style=for-the-badge&logo=googlechrome&logoColor=3fb950)](https://samad.codes)&nbsp;
-[![linkedin](https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge&logo=linkedin&logoColor=0A66C2)](https://www.linkedin.com/in/abdulsamad-tuhaishi-7b81193a4/)&nbsp;
-[![email](https://img.shields.io/badge/email-161b22?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:Abdulsamadmtuha@gmail.com)
+[![site](https://img.shields.io/badge/samad.codes-0d1117?style=for-the-badge&logo=googlechrome&logoColor=3fb950)](https://samad.codes)&nbsp;
+[![linkedin](https://img.shields.io/badge/LinkedIn-0d1117?style=for-the-badge&logo=linkedin&logoColor=0A66C2)](https://www.linkedin.com/in/abdulsamad-tuhaishi-7b81193a4/)&nbsp;
+[![email](https://img.shields.io/badge/email-0d1117?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:Abdulsamadmtuha@gmail.com)
 
 </div>
 
----
-
-I build ML systems that hold up on real data — industrial agents, audio forensics, things that have to work when the input isn't clean.
+<br>
 
 ---
 
-### 🔧 What I'm building
+### Stack
 
-**[agentic-drilling-advisor](https://github.com/AbdulSamad-MT/agentic-drilling-advisor)**
-> LangGraph ReAct agent that reads drilling reports and advises engineers on wiper trip decisions.
-> Qwen 2.5 · RAG · domain-specific document store
+<div align="center">
 
-**spectrogram-based deepfake detection**
-> Detects synthetic audio by analyzing mel spectrograms.
-> PyTorch · trained on voice samples from multiple TTS systems
+<img src="https://skillicons.dev/icons?i=python,ts,js,pytorch,sklearn,numpy,pandas&theme=dark&perline=7" />
+<img src="https://skillicons.dev/icons?i=jupyter,git,playwright,streamlit,ollama&theme=dark&perline=7" />
 
----
+</div>
 
-### 🧰 Stack
+<br>
 
-```python
-ml    = ["PyTorch", "LangGraph", "scikit-learn", "NumPy", "pandas"]
-code  = ["Python", "TypeScript", "JavaScript", "SQL"]
-tools = ["Jupyter", "Playwright", "Streamlit", "Ollama", "Git"]
-```
+> **LangGraph** · **Gemini API** · **SQL**
 
 ---
 
 <div align="center">
-  Khobar, Saudi Arabia &nbsp;·&nbsp; <a href="mailto:Abdulsamadmtuha@gmail.com">Abdulsamadmtuha@gmail.com</a>
+  <sub>Khobar, Saudi Arabia &nbsp;·&nbsp; <a href="mailto:Abdulsamadmtuha@gmail.com">Abdulsamadmtuha@gmail.com</a></sub>
 </div>
