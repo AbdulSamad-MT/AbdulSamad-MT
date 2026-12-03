@@ -1,12 +1,9 @@
-studying AI. most of what i build ends up in the real world rather than a notebook.
+most ML demos die on contact with real data.
 
-lately: a LangGraph agent that reads drilling reports and tells engineers when to
-pull the pipe. before that, detecting audio deepfakes from spectrograms.
+i build the ones that don't.
 
 ---
 
 Python · PyTorch · LangGraph · TypeScript · SQL
-
----
 
 [samad.codes](https://samad.codes)
