@@ -1,19 +1,12 @@
-<pre>
-ABDULSAMAD(1)           User Manual            ABDULSAMAD(1)
+studying AI. most of what i build ends up in the real world rather than a notebook.
 
-<b>NAME</b>
-    <b>abdulsamad</b> - AI student, deep learning and LLMs
+lately: a LangGraph agent that reads drilling reports and tells engineers when to
+pull the pipe. before that, detecting audio deepfakes from spectrograms.
 
-<b>DESCRIPTION</b>
-    Trains models, then makes them run outside a notebook.
-    Prefers small programs that do one thing well.
+---
 
-<b>STACK</b>
-    languages   Python, TypeScript, JavaScript, SQL
-    ml          PyTorch, scikit-learn, NumPy, pandas
-    llm         LangGraph, Ollama, Gemini API
-    tools       Streamlit, Playwright, Jupyter, Git
+Python · PyTorch · LangGraph · TypeScript · SQL
 
-<b>SEE ALSO</b>
-    <a href="https://samad.codes">samad.codes</a>
-</pre>
+---
+
+[samad.codes](https://samad.codes)
