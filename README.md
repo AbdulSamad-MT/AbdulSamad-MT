@@ -51,15 +51,15 @@ Our entry for the ICAIRE AI Context Challenge, Track 2. A dataset of the cultura
 <sub>Python, pandas</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/AbdulSamad-MT/tweetoscope"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-tweetoscope-dark.svg">
-  <img alt="Recent posts sent to an LLM that returns a personality profile" src="assets/card-tweetoscope-light.svg" width="100%">
-</picture></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-orbit-dark.svg">
+  <img alt="Movies embedded in a 3D space, with one film linked to its nearest neighbours" src="assets/card-orbit-light.svg" width="100%">
+</picture>
 
-**[tweetoscope](https://github.com/AbdulSamad-MT/tweetoscope)**<br>
-Scrapes recent posts from an X profile with Playwright and asks Gemini to guess the person's personality. Just for fun.
+**Movie Orbit**<br>
+A movie recommender you can look at. Each film's metadata is written out as a short paragraph, embedded with BGE, mapped to 3D with UMAP and indexed with a KDTree. A LangGraph agent answers requests like "something like Interstellar, but more grounded". Team project at IAU.
 
-<sub>Python, Playwright, Gemini API</sub>
+<sub>Python, SentenceTransformers, UMAP, LangGraph</sub>
 </td>
 </tr>
 </table>

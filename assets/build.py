@@ -172,35 +172,45 @@ def card_benchmark(t):
     return svg(CW, CH, "Rows of glossary terms, model answers and hallucination labels", "".join(b))
 
 
-def card_tweetoscope(t):
-    # bar lengths are random, not real output
+def card_orbit(t):
+    # random points, not the real embedding
     b = [frame(t)]
-    rnd = random.Random(9)
-    for i in range(4):
-        y = 30 + i * 40
-        b.append(f'<rect x="28" y="{y}" width="190" height="32" rx="3" fill="{t["bg"]}" stroke="{t["border"]}"/>')
-        b.append(f'<circle cx="44" cy="{y+16}" r="6" fill="{t["dim"]}"/>')
-        b.append(f'<rect x="58" y="{y+9}" width="{rnd.randint(90, 145)}" height="5" rx="2" fill="{t["dim"]}"/>')
-        b.append(f'<rect x="58" y="{y+19}" width="{rnd.randint(50, 110)}" height="5" rx="2" fill="{t["grid"]}"/>')
-    b.append(text(28, 205, "recent posts", 13, t["dim"], MONO))
-    b.append(arrow(t, 230, 92, 272))
-    b.append(f'<rect x="282" y="72" width="64" height="40" rx="3" fill="{t["bg"]}" stroke="{t["steel"]}" stroke-width="1.3"/>')
-    b.append(text(314, 97, "LLM", 14, t["steel"], MONO, 600, anchor="middle"))
-    b.append(arrow(t, 354, 92, 396))
-    for i, k in enumerate("OCEAN"):
-        y = 42 + i * 26
-        b.append(text(410, y + 11, k, 14, t["muted"], MONO, 600))
-        b.append(f'<rect x="432" y="{y}" width="136" height="12" fill="{t["grid"]}"/>')
-        b.append(f'<rect x="432" y="{y}" width="{rnd.randint(40, 120)}" height="12" fill="{t["accent"] if i == 1 else t["steel"]}"/>')
-    b.append(text(410, 205, "trait profile", 13, t["dim"], MONO))
-    return svg(CW, CH, "Recent posts sent to an LLM that returns a personality profile", "".join(b))
+    steps = ["metadata", "text", "BGE", "UMAP 3D", "KDTree"]
+    for i, name in enumerate(steps):
+        y = 40 + i * 34
+        col = t["accent"] if name == "KDTree" else t["muted"]
+        b.append(text(32, y, name, 14, col, MONO, 600 if name == "KDTree" else 400))
+        if i < len(steps) - 1:
+            b.append(f'<line x1="38" y1="{y+6}" x2="38" y2="{y+20}" stroke="{t["dim"]}"/>')
+
+    # perspective axes from a shared origin
+    ox, oy = 250, 180
+    for dx, dy in [(300, 0), (0, -150), (90, -60)]:
+        b.append(f'<line x1="{ox}" y1="{oy}" x2="{ox+dx}" y2="{oy+dy}" stroke="{t["border"]}"/>')
+
+    rnd = random.Random(21)
+    pts = []
+    for cx, cy, sd, n in [(330, 110, 22, 26), (450, 80, 26, 30), (480, 140, 18, 18), (390, 150, 14, 12)]:
+        for _ in range(n):
+            pts.append((cx + rnd.gauss(0, sd), cy + rnd.gauss(0, sd * 0.7), rnd.random()))
+    pts = [(x, y, d) for x, y, d in pts if 262 < x < 560 and 34 < y < 172]
+    anchor = (440, 96)
+    near = sorted(pts, key=lambda q: (q[0] - anchor[0]) ** 2 + (q[1] - anchor[1]) ** 2)[:5]
+    for x, y, d in pts:
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{1.6 + d * 1.6:.1f}" fill="{t["steel"]}" opacity="{0.35 + d * 0.5:.2f}"/>')
+    for x, y, _ in near:
+        b.append(f'<line x1="{anchor[0]}" y1="{anchor[1]}" x2="{x:.1f}" y2="{y:.1f}" stroke="{t["steel"]}" stroke-width="1.2"/>')
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="{t["steel"]}"/>')
+    b.append(f'<circle cx="{anchor[0]}" cy="{anchor[1]}" r="5.5" fill="{t["accent"]}"/>')
+    b.append(text(250, 205, "movies in 3D, nearest neighbours", 13, t["dim"], MONO))
+    return svg(CW, CH, "Movies embedded in a 3D space, with one film linked to its nearest neighbours", "".join(b))
 
 
 CARDS = {
     "drilling": card_drilling,
     "deepfake": card_deepfake,
     "benchmark": card_benchmark,
-    "tweetoscope": card_tweetoscope,
+    "orbit": card_orbit,
 }
 
 if __name__ == "__main__":
